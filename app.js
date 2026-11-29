@@ -78,6 +78,21 @@ app.put('/productos/:id', async (req, res) => {
     }
 })
 
+// DELETE - Eliminar un producto
+app.delete('/productos/:id', async (req, res) => {
+    try {
+        const productoEliminado = await Producto.findByIdAndDelete(req.params.id)
+
+        if (!productoEliminado) {
+            return res.status(404).json({ mensaje: 'Producto no encontrado' })
+        }
+
+        res.status(200).json({ mensaje: 'Producto eliminado', producto: productoEliminado })
+    } catch (error) {
+        res.status(400).json({ mensaje: 'Id de producto inválido' })
+    }
+})
+
 const PORT = process.env.PORT || 3000
 
 app.listen(PORT, () => {
