@@ -56,6 +56,12 @@ app.post('/productos', async (req, res) => {
 // PUT - Actualizar un producto
 app.put('/productos/:id', async (req, res) => {
     try {
+        const productoExistente = await Producto.findById(req.params.id)
+
+        if (!productoExistente) {
+            return res.status(404).json({ mensaje: 'Producto no encontrado' })
+        }
+
         const { nombre, descripcion, precio } = req.body
 
         if (!nombre || !descripcion || precio === undefined || precio === '') {
@@ -67,10 +73,6 @@ app.put('/productos/:id', async (req, res) => {
             { nombre, descripcion, precio },
             { new: true, runValidators: true }
         )
-
-        if (!productoActualizado) {
-            return res.status(404).json({ mensaje: 'Producto no encontrado' })
-        }
 
         res.status(200).json(productoActualizado)
     } catch (error) {
