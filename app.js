@@ -53,6 +53,31 @@ app.post('/productos', async (req, res) => {
     }
 })
 
+// PUT - Actualizar un producto
+app.put('/productos/:id', async (req, res) => {
+    try {
+        const { nombre, descripcion, precio } = req.body
+
+        if (!nombre || !descripcion || precio === undefined || precio === '') {
+            return res.status(400).json({ mensaje: 'Nombre, descripcion y precio son obligatorios' })
+        }
+
+        const productoActualizado = await Producto.findByIdAndUpdate(
+            req.params.id,
+            { nombre, descripcion, precio },
+            { new: true, runValidators: true }
+        )
+
+        if (!productoActualizado) {
+            return res.status(404).json({ mensaje: 'Producto no encontrado' })
+        }
+
+        res.status(200).json(productoActualizado)
+    } catch (error) {
+        res.status(400).json({ mensaje: 'Datos inválidos', error: error.message })
+    }
+})
+
 const PORT = process.env.PORT || 3000
 
 app.listen(PORT, () => {
