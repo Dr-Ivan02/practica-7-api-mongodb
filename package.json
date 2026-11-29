@@ -1,0 +1,16 @@
+{
+  "name": "practica-7-api-mongodb",
+  "version": "1.0.0",
+  "description": "API de productos con Express y MongoDB (Mongoose)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "Iván Steven Hernández Peguero",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1"
+  }
+}
