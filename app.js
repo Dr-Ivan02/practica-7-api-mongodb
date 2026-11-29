@@ -37,6 +37,22 @@ app.get('/productos/:id', async (req, res) => {
     }
 })
 
+// POST - Crear un producto
+app.post('/productos', async (req, res) => {
+    try {
+        const { nombre, descripcion, precio } = req.body
+
+        if (!nombre || !descripcion || precio === undefined || precio === '') {
+            return res.status(400).json({ mensaje: 'Nombre, descripcion y precio son obligatorios' })
+        }
+
+        const nuevoProducto = await Producto.create({ nombre, descripcion, precio })
+        res.status(201).json(nuevoProducto)
+    } catch (error) {
+        res.status(400).json({ mensaje: 'Datos inválidos', error: error.message })
+    }
+})
+
 const PORT = process.env.PORT || 3000
 
 app.listen(PORT, () => {
